@@ -1,5 +1,6 @@
 vim.lsp.enable({
   "ansible_ls",
+  "systemd-lsp",
   "bashls",
   "gopls",
   "lua_ls",
@@ -9,6 +10,8 @@ vim.lsp.enable({
   -- "helm_ls",
   "yamlls",
   "pyright",
+  "docker_language_server",
+  "marksman",
 })
 
 vim.diagnostic.config({ signs = true })

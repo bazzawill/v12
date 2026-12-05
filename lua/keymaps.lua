@@ -153,3 +153,5 @@ keymap("n", "<leader>so", function()
 		},
 	})
 end)
+vim.keymap.set("n", "<leader>mp", "<Plug>(md-render-preview)", { desc = "Markdown Preview" })
+vim.keymap.set("n", "<leader>mt", "<Plug>(md-render-preview-tab)", { desc = "Markdown Preview (Tab)" })

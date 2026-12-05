@@ -16,6 +16,7 @@ vim.pack.add({
     { src = "https://github.com/mikavilpas/yazi.nvim" },
     { src = "https://github.com/nvim-mini/mini.icons.git" },
     { src = "https://github.com/folke/which-key.nvim" },
+    { src = "https://github.com/delphinus/md-render.nvim" },
     { src = "https://github.com/max397574/startup.nvim" },
 })
 

@@ -72,3 +72,30 @@ vim.api.nvim_create_autocmd("FileType", {
         map("n", "<leader>fo", cmd, { buffer = ev.buf })
     end,
 })
+vim.api.nvim_create_autocmd("FileType", {                   pattern = "*",
+    callback = function(ev)
+        local ft = vim.bo[ev.buf].filetype                      local formatting = "lua vim.lsp.buf.format()"
+                                                                if ft == "lua" then                                         formatting = "!stylua %"                            elseif ft == "tex" then
+            formatting = "!latexindent -s -l -w %"
+        elseif ft == "python" then
+            formatting = "!black %"
+        end
+
+        local cmd = function()
+            vim.cmd("write")
+            vim.cmd("silent " .. formatting)
+        end
+
+        map("n", "<leader>fo", cmd, { buffer = ev.buf })
+    end,
+vim.api.nvim_create_autocmd("BufWritePre", {
+  group = vim.api.nvim_create_augroup("auto_create_dir", { clear = true }),
+  callback = function(event)
+    if event.match:match("^%w%w+:[\\/][\\/]") then
+      return
+    end
+    local file = vim.uv.fs_realpath(event.match) or event.match
+    vim.fn.mkdir(vim.fn.fnamemodify(file, ":p:h"), "p")
+  end,
+})
+})
